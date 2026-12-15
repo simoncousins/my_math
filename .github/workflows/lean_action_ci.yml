@@ -19,7 +19,8 @@ jobs:
       # Its deploy step runs immediately after the upload and races GitHub's artifact
       # API (leanprover-community/docgen-action#43, actions/deploy-pages#451), so we
       # upload here and deploy from a separate job instead.
-      - uses: leanprover-community/docgen-action@v1
+      # Pinned to a main commit: the `v1` ref is a stale branch without the `deploy` input.
+      - uses: leanprover-community/docgen-action@dacc1acc2a3f532cc577266979ba9c36c7593f7c # main, 2026-10-05
         with:
           deploy: false
       - name: Upload docs for GitHub Pages
