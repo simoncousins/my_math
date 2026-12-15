@@ -1,13 +1,13 @@
 # my_math
 
-## GitHub configuration
+Lean 4 formalizations built on [Mathlib](https://leanprover-community.github.io/mathlib4_docs/).
 
-To set up your new GitHub repository, follow these steps:
+- **Docs site:** https://simoncousins.github.io/my_math/
+- **API docs:** https://simoncousins.github.io/my_math/docs/
 
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
+## Building
 
-After following the steps above, you can remove this section from the README file.
+```sh
+lake exe cache get   # download prebuilt Mathlib
+lake build
+```
