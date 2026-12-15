@@ -1,0 +1,11 @@
+title: my_math
+description: Lean 4 formalizations built on Mathlib.
+url: "https://simoncousins.github.io"
+baseurl: "/my_math"
+theme: minima
+
+# doc-gen4 writes the API docs to docs/docs/ during CI; Jekyll copies them as static files.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
