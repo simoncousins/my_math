@@ -12,6 +12,9 @@ jobs:
   lean-release-tag:
     name: Add Lean release tag
     runs-on: ubuntu-latest
+    # On the push that creates the branch, github.event.before is all zeros and the
+    # action's `git log BEFORE..AFTER` fails, so skip that push.
+    if: github.event.before != '0000000000000000000000000000000000000000'
     permissions:
       contents: write
     steps:
