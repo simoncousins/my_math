@@ -5,11 +5,8 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read # Read access to repository contents
-  pages: write # Write access to GitHub Pages
-  id-token: write # Write access to ID tokens
 
 jobs:
   build:
@@ -18,4 +15,30 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+      # deploy: false builds the docs but skips docgen-action's own upload + deploy.
+      # Its deploy step runs immediately after the upload and races GitHub's artifact
+      # API (leanprover-community/docgen-action#43, actions/deploy-pages#451), so we
+      # upload here and deploy from a separate job instead.
       - uses: leanprover-community/docgen-action@v1
+        with:
+          deploy: false
+      - name: Upload docs for GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # Write access to GitHub Pages
+      id-token: write # Write access to ID tokens
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
