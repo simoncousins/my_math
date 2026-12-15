@@ -2,3 +2,6 @@ source "https://rubygems.org"
 
 gem "jekyll", "~> 4.4"
 gem "minima", "~> 2.5"
+
+# No longer a default gem in Ruby 3.4, but liquid 4.0.x requires it without declaring it.
+gem "bigdecimal"
